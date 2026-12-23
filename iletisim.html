@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İletişim | Özlem Şahin</title>
+  <meta name="description" content="Özlem Şahin ile iletişim: e-posta ve sosyal medya.">
+  <link rel="icon" type="image/png" href="foto/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="stillerim.css">
+</head>
+<body>
+
+  <!-- ÜST MENÜ (bu sayfada "İletişim" linki aktif) -->
+  <header class="ust-menu">
+    <div class="kapsayici ust-menu-ic">
+      <a href="anasayfa.html" class="logo" aria-label="Ana sayfaya dön">
+        <img src="foto/logo.png" alt="ÖŞ logosu" width="48" height="48">
+        <span class="logo-yazi">Özlem Şahin</span>
+      </a>
+      <nav class="menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="anasayfa.html">Ana Sayfa</a></li>
+          <li><a href="hakkimda.html">Hakkımda</a></li>
+          <li><a href="calismalarim.html">Çalışmalarım</a></li>
+          <li><a href="galeri.html">Fotoğraf Galerisi</a></li>
+          <li><a href="iletisim.html" class="aktif" aria-current="page">İletişim</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+
+  <!-- MİNİ HERO -->
+  <section class="mini-hero">
+    <div class="kapsayici">
+      <p class="sayfa-yolu"><a href="anasayfa.html">Ana Sayfa</a> / İletişim</p>
+      <h1>Bana <em>Ulaşın</em></h1>
+      <p>Bir sorunuz, fikriniz ya da birlikte yapabileceğimiz bir iş varsa yazmaktan çekinmeyin.</p>
+    </div>
+  </section>
+
+
+  <main class="kapsayici iletisim-sayfa">
+
+    <!-- =================================================================
+         GOOGLE HARİTASI (Ankara işaretli)
+         API anahtarı gerektirmez. Başka bir yeri göstermek için
+         src içindeki "q=Ankara" kısmını değiştir (örn. q=Kızılay,Ankara).
+         z=11 yakınlaştırma düzeyidir: sayı büyüdükçe harita yaklaşır.
+         ================================================================= -->
+    <div class="harita-kart">
+      <iframe
+        src="https://maps.google.com/maps?q=Ankara,%20T%C3%BCrkiye&z=11&output=embed"
+        title="Ankara'yı gösteren Google haritası"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen></iframe>
+    </div>
+
+
+    <!-- =================================================================
+         HARİTANIN ALTINDAKİ BİLGİ KARTLARI
+         ================================================================= -->
+    <div class="iletisim-kartlar">
+
+      <!-- E-posta -->
+      <div class="iletisim-kart">
+        <span class="kart-ikon"><i class="fa-regular fa-envelope"></i></span>
+        <h3>E-posta</h3>
+        <a href="mailto:sahinozlem@ogr.hbv.edu.tr">sahinozlem@ogr.hbv.edu.tr</a>
+      </div>
+
+      <!-- Konum -->
+      <div class="iletisim-kart">
+        <span class="kart-ikon"><i class="fa-solid fa-location-dot"></i></span>
+        <h3>Konum</h3>
+        <p>Ankara, Türkiye</p>
+      </div>
+
+      <!-- SOSYAL MEDYA
+           Yeni hesap eklemek için bir <a class="sosyal-ikon"> satırını kopyala;
+           linki ve ikonu değiştir. Örn. Instagram ikonu: fa-brands fa-instagram -->
+      <div class="iletisim-kart">
+        <span class="kart-ikon"><i class="fa-solid fa-share-nodes"></i></span>
+        <h3>Sosyal Medya</h3>
+        <div class="sosyal-ikonlar">
+          <a class="sosyal-ikon" href="https://x.com/ozlemsahinermis" target="_blank" rel="noopener" aria-label="X (Twitter) hesabım">
+            <i class="fa-brands fa-x-twitter"></i>
+          </a>
+        </div>
+        <a href="https://x.com/ozlemsahinermis" target="_blank" rel="noopener">@ozlemsahinermis</a>
+      </div>
+
+    </div>
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="alt-bilgi">
+    <div class="kapsayici alt-bilgi-ic">
+      <div>
+        <div class="alt-marka">
+          <img src="foto/logo.png" alt="" width="52" height="52">
+          <strong>Özlem Şahin</strong>
+        </div>
+        <p>Kişisel tanıtım ve portföy sitem. HTML ve CSS öğrenirken hazırladım.</p>
+      </div>
+      <div>
+        <h4>Sayfalar</h4>
+        <ul class="alt-menu">
+          <li><a href="anasayfa.html">Ana Sayfa</a></li>
+          <li><a href="hakkimda.html">Hakkımda</a></li>
+          <li><a href="calismalarim.html">Çalışmalarım</a></li>
+          <li><a href="galeri.html">Fotoğraf Galerisi</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </div>
+      <div class="alt-iletisim">
+        <h4>İletişim</h4>
+        <a href="mailto:sahinozlem@ogr.hbv.edu.tr"><i class="fa-regular fa-envelope"></i> sahinozlem@ogr.hbv.edu.tr</a>
+        <div class="sosyal-ikonlar">
+          <a class="sosyal-ikon" href="https://x.com/ozlemsahinermis" target="_blank" rel="noopener" aria-label="X (Twitter) hesabım">
+            <i class="fa-brands fa-x-twitter"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    <p class="telif">© 2026 Özlem Şahin · HTML ve CSS ile hazırlandı.</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Çalışmalarım | Özlem Şahin</title>
+  <meta name="description" content="Özlem Şahin'in çalışmaları ve projeleri.">
+  <link rel="icon" type="image/png" href="foto/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="stillerim.css">
+</head>
+<body>
+
+  <!-- ÜST MENÜ (bu sayfada "Çalışmalarım" linki aktif) -->
+  <header class="ust-menu">
+    <div class="kapsayici ust-menu-ic">
+      <a href="anasayfa.html" class="logo" aria-label="Ana sayfaya dön">
+        <img src="foto/logo.png" alt="ÖŞ logosu" width="48" height="48">
+        <span class="logo-yazi">Özlem Şahin</span>
+      </a>
+      <nav class="menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="anasayfa.html">Ana Sayfa</a></li>
+          <li><a href="hakkimda.html">Hakkımda</a></li>
+          <li><a href="calismalarim.html" class="aktif" aria-current="page">Çalışmalarım</a></li>
+          <li><a href="galeri.html">Fotoğraf Galerisi</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+
+  <!-- MİNİ HERO -->
+  <section class="mini-hero">
+    <div class="kapsayici">
+      <p class="sayfa-yolu"><a href="anasayfa.html">Ana Sayfa</a> / Çalışmalarım</p>
+      <h1><em>Çalışmalarım</em></h1>
+      <p>Öğrendikçe hazırladığım projeler. Yeni çalışmalar eklendikçe bu sayfa büyüyecek.</p>
+    </div>
+  </section>
+
+
+  <!-- =====================================================================
+       PROJE KARTLARI
+       Yeni proje eklemek için bir <article class="proje-kart"> bloğunu
+       kopyalayıp altına yapıştır. Kartın üstüne görsel koymak için
+       <div class="proje-gorsel"> içindeki <i> yerine
+       <img src="foto/proje1.jpg" alt="Proje adı"> yazabilirsin.
+       "bos" sınıflı kartlar henüz doldurulmamış yer tutuculardır.
+       ===================================================================== -->
+  <main class="bolum">
+    <div class="kapsayici proje-izgara">
+
+      <!-- Proje 1 -->
+      <article class="proje-kart">
+        <div class="proje-gorsel"><i class="fa-solid fa-laptop-code"></i></div>
+        <div class="proje-icerik">
+          <span class="tarih">2026</span>
+          <h3>Kişisel Portföy Sitesi</h3>
+          <p>Şu an gezdiğin site. Ana sayfa, CV, lightbox'lı fotoğraf galerisi ve haritalı iletişim sayfası içeriyor.</p>
+          <ul class="etiketler">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Proje 2 (yer tutucu) -->
+      <article class="proje-kart bos">
+        <div class="proje-gorsel"><i class="fa-solid fa-plus"></i></div>
+        <div class="proje-icerik">
+          <span class="tarih">Yakında</span>
+          <h3>Yeni Proje</h3>
+          <p>Bir sonraki çalışmam burada yer alacak.</p>
+        </div>
+      </article>
+
+      <!-- Proje 3 (yer tutucu) -->
+      <article class="proje-kart bos">
+        <div class="proje-gorsel"><i class="fa-solid fa-plus"></i></div>
+        <div class="proje-icerik">
+          <span class="tarih">Yakında</span>
+          <h3>Yeni Proje</h3>
+          <p>Bir sonraki çalışmam burada yer alacak.</p>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="alt-bilgi">
+    <div class="kapsayici alt-bilgi-ic">
+      <div>
+        <div class="alt-marka">
+          <img src="foto/logo.png" alt="" width="52" height="52">
+          <strong>Özlem Şahin</strong>
+        </div>
+        <p>Kişisel tanıtım ve portföy sitem. HTML ve CSS öğrenirken hazırladım.</p>
+      </div>
+      <div>
+        <h4>Sayfalar</h4>
+        <ul class="alt-menu">
+          <li><a href="anasayfa.html">Ana Sayfa</a></li>
+          <li><a href="hakkimda.html">Hakkımda</a></li>
+          <li><a href="calismalarim.html">Çalışmalarım</a></li>
+          <li><a href="galeri.html">Fotoğraf Galerisi</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </div>
+      <div class="alt-iletisim">
+        <h4>İletişim</h4>
+        <a href="mailto:sahinozlem@ogr.hbv.edu.tr"><i class="fa-regular fa-envelope"></i> sahinozlem@ogr.hbv.edu.tr</a>
+        <div class="sosyal-ikonlar">
+          <a class="sosyal-ikon" href="https://x.com/ozlemsahinermis" target="_blank" rel="noopener" aria-label="X (Twitter) hesabım">
+            <i class="fa-brands fa-x-twitter"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    <p class="telif">© 2026 Özlem Şahin · HTML ve CSS ile hazırlandı.</p>
+  </footer>
+
+</body>
+</html>

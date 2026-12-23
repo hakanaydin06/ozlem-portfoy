@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fotoğraf Galerisi | Özlem Şahin</title>
+  <meta name="description" content="Özlem Şahin'in fotoğraf galerisi.">
+  <link rel="icon" type="image/png" href="foto/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="stillerim.css">
+</head>
+<body>
+
+  <!-- ÜST MENÜ (bu sayfada "Fotoğraf Galerisi" linki aktif) -->
+  <header class="ust-menu">
+    <div class="kapsayici ust-menu-ic">
+      <a href="anasayfa.html" class="logo" aria-label="Ana sayfaya dön">
+        <img src="foto/logo.png" alt="ÖŞ logosu" width="48" height="48">
+        <span class="logo-yazi">Özlem Şahin</span>
+      </a>
+      <nav class="menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="anasayfa.html">Ana Sayfa</a></li>
+          <li><a href="hakkimda.html">Hakkımda</a></li>
+          <li><a href="calismalarim.html">Çalışmalarım</a></li>
+          <li><a href="galeri.html" class="aktif" aria-current="page">Fotoğraf Galerisi</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+
+  <!-- MİNİ HERO -->
+  <section class="mini-hero">
+    <div class="kapsayici">
+      <p class="sayfa-yolu"><a href="anasayfa.html">Ana Sayfa</a> / Fotoğraf Galerisi</p>
+      <h1>Fotoğraf <em>Galerisi</em></h1>
+      <p>Büyütmek için bir fotoğrafa tıkla. Klavyede ← → ile gezinebilir, Esc ile kapatabilirsin.</p>
+    </div>
+  </section>
+
+
+  <!-- =====================================================================
+       GALERİ
+       Bu kutunun içi BOŞ bırakıldı: fotoğrafları galeri.js dosyası
+       "galeri" klasöründen bulup buraya kendisi ekler.
+       Yeni fotoğraf eklemek için HTML'e dokunmana gerek yok;
+       galeri klasörüne bir sonraki numarayla (ör. 11.jpg) koyman yeterli.
+       ===================================================================== -->
+  <main class="kapsayici galeri-sayfa">
+    <p class="galeri-bilgi" id="galeriBilgi">Fotoğraflar yükleniyor…</p>
+    <div class="galeri-izgara" id="galeriIzgara"></div>
+  </main>
+
+
+  <!-- =====================================================================
+       LIGHTBOX
+       Fotoğrafa tıklanınca açılan büyük görünüm. Başta gizlidir;
+       galeri.js "acik" sınıfını ekleyince görünür.
+       ===================================================================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Büyük fotoğraf görünümü" aria-hidden="true">
+    <button type="button" class="lb-buton lb-kapat" id="lbKapat" aria-label="Kapat">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <button type="button" class="lb-buton lb-onceki" id="lbOnceki" aria-label="Önceki fotoğraf">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <figure class="lb-figur">
+      <img id="lbResim" src="" alt="">
+      <figcaption>
+        <span class="lb-sayac" id="lbSayac"></span>
+        <span id="lbYazi"></span>
+      </figcaption>
+    </figure>
+
+    <button type="button" class="lb-buton lb-sonraki" id="lbSonraki" aria-label="Sonraki fotoğraf">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </div>
+
+
+  <!-- FOOTER -->
+  <footer class="alt-bilgi">
+    <div class="kapsayici alt-bilgi-ic">
+      <div>
+        <div class="alt-marka">
+          <img src="foto/logo.png" alt="" width="52" height="52">
+          <strong>Özlem Şahin</strong>
+        </div>
+        <p>Kişisel tanıtım ve portföy sitem. HTML ve CSS öğrenirken hazırladım.</p>
+      </div>
+      <div>
+        <h4>Sayfalar</h4>
+        <ul class="alt-menu">
+          <li><a href="anasayfa.html">Ana Sayfa</a></li>
+          <li><a href="hakkimda.html">Hakkımda</a></li>
+          <li><a href="calismalarim.html">Çalışmalarım</a></li>
+          <li><a href="galeri.html">Fotoğraf Galerisi</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </div>
+      <div class="alt-iletisim">
+        <h4>İletişim</h4>
+        <a href="mailto:sahinozlem@ogr.hbv.edu.tr"><i class="fa-regular fa-envelope"></i> sahinozlem@ogr.hbv.edu.tr</a>
+        <div class="sosyal-ikonlar">
+          <a class="sosyal-ikon" href="https://x.com/ozlemsahinermis" target="_blank" rel="noopener" aria-label="X (Twitter) hesabım">
+            <i class="fa-brands fa-x-twitter"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    <p class="telif">© 2026 Özlem Şahin · HTML ve CSS ile hazırlandı.</p>
+  </footer>
+
+
+  <!-- Galeri ve lightbox kodu. Sayfanın en altında olmalı: önce HTML yüklenir, sonra kod çalışır. -->
+  <script src="galeri.js"></script>
+</body>
+</html>

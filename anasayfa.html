@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Özlem Şahin | Kişisel Tanıtım ve Portföy</title>
+  <meta name="description" content="Özlem Şahin'in kişisel tanıtım ve portföy sitesi: çalışmalar, fotoğraf galerisi ve iletişim bilgileri.">
+
+  <!-- Tarayıcı sekmesindeki küçük simge (logo) -->
+  <link rel="icon" type="image/png" href="foto/logo.png">
+
+  <!-- Yazı tipleri (Google Fonts): başlıklar Fraunces, metinler Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+
+  <!-- İkonlar (Font Awesome). Kullanımı: <i class="fa-solid fa-camera"></i> -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Kendi stil dosyam: bütün sayfalar bunu kullanır -->
+  <link rel="stylesheet" href="stillerim.css">
+</head>
+<body>
+
+  <!-- =====================================================================
+       1. ÜST MENÜ
+       Logo alanı solda, menü sağda. Bu blok bütün sayfalarda aynıdır;
+       yalnızca bulunduğun sayfanın linkine class="aktif" verilir.
+       ===================================================================== -->
+  <header class="ust-menu">
+    <div class="kapsayici ust-menu-ic">
+
+      <!-- LOGO ALANI: foto/logo.png (48x48 px görünür) -->
+      <a href="anasayfa.html" class="logo" aria-label="Ana sayfaya dön">
+        <img src="foto/logo.png" alt="ÖŞ logosu" width="48" height="48">
+        <span class="logo-yazi">Özlem Şahin</span>
+      </a>
+
+      <nav class="menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="anasayfa.html" class="aktif" aria-current="page">Ana Sayfa</a></li>
+          <li><a href="hakkimda.html">Hakkımda</a></li>
+          <li><a href="calismalarim.html">Çalışmalarım</a></li>
+          <li><a href="galeri.html">Fotoğraf Galerisi</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- ===================================================================
+         2. HERO
+         Masaüstünde 2 sütun: solda isim, tanıtım, açıklama ve butonlar;
+         sağda profil fotoğrafı. Telefonda fotoğraf üste geçer.
+         =================================================================== -->
+    <section class="hero">
+      <div class="kapsayici hero-ic">
+
+        <!-- Sol sütun -->
+        <div class="hero-metin">
+          <p class="ust-baslik">Merhaba, ben</p>
+
+          <!-- <em> içindeki kelime italik ve altın renkli görünür -->
+          <h1>Özlem <em>Şahin</em></h1>
+
+          <!-- Kısa tanıtım (fosforlu kalem efektli satır) -->
+          <p class="hero-tanitim">Üniversite öğrencisi · Web tasarımı öğreniyorum</p>
+
+          <!-- Açıklama: kendi cümlelerinle değiştirebilirsin -->
+          <p class="hero-aciklama">
+            Ankara Hacı Bayram Veli Üniversitesi'nde okuyorum. HTML ve CSS öğreniyor,
+            öğrendiklerimi bu sitede küçük projelere dönüştürüyorum. Burada çalışmalarımı,
+            fotoğraf galerimi ve benimle ilgili kısa bilgileri bulabilirsin.
+          </p>
+
+          <!-- Butonlar -->
+          <div class="butonlar">
+            <a href="calismalarim.html" class="buton buton-dolu">
+              Çalışmalarımı Gör <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="iletisim.html" class="buton buton-cizgili">İletişime Geç</a>
+          </div>
+
+          <!-- Küçük etiketler: öğrendiğin yeni şeyleri buraya ekleyebilirsin -->
+          <ul class="hero-etiketler">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>Fotoğraf</li>
+          </ul>
+        </div>
+
+        <!-- Sağ sütun: FOTOĞRAF ALANI
+             Fotoğrafın yolu: foto/profil.png
+             Fotoğrafı değiştirmek için aynı adla (profil.png) foto klasörüne koyman yeterli.
+             Dikey (4:5 oranlı) bir fotoğraf en iyi sonucu verir. -->
+        <div class="hero-foto">
+          <div class="foto-cerceve">
+            <img src="foto/profil.png" alt="Özlem Şahin'in profil fotoğrafı" width="720" height="900">
+          </div>
+          <span class="foto-rozet"><i class="fa-solid fa-location-dot"></i> Ankara</span>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ===================================================================
+         3. ÖNE ÇIKANLAR
+         3 kart. Yeni kart eklemek için bir <article class="kart"> bloğunu
+         kopyalayıp altına yapıştır ve yazılarını değiştir.
+         İkon listesi: https://fontawesome.com/search?ic=free
+         =================================================================== -->
+    <section class="bolum">
+      <div class="kapsayici">
+
+        <div class="bolum-baslik">
+          <p class="ust-baslik">Öne Çıkanlar</p>
+          <h2>Neler yapıyorum?</h2>
+          <p>Bu sitede öğrendiklerimi uygulayarak hazırladığım çalışmalar yer alıyor.</p>
+        </div>
+
+        <div class="kartlar">
+
+          <!-- Kart 1 -->
+          <article class="kart">
+            <span class="kart-ikon"><i class="fa-solid fa-code"></i></span>
+            <h3>Kişisel Web Sitem</h3>
+            <p>Bu siteyi HTML ve CSS ile sıfırdan kodladım. Her sayfada yeni bir şey öğreniyorum.</p>
+            <a href="calismalarim.html" class="ok-link">Çalışmalarım <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+
+          <!-- Kart 2 -->
+          <article class="kart">
+            <span class="kart-ikon"><i class="fa-solid fa-camera"></i></span>
+            <h3>Fotoğraf Galerisi</h3>
+            <p>JavaScript ile hazırladığım lightbox galeride en sevdiğim manzaraları topladım.</p>
+            <a href="galeri.html" class="ok-link">Galeriye git <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+
+          <!-- Kart 3 -->
+          <article class="kart">
+            <span class="kart-ikon"><i class="fa-solid fa-id-card"></i></span>
+            <h3>Özgeçmişim</h3>
+            <p>Eğitimim, becerilerim ve ilgi alanlarım modern bir CV düzeninde.</p>
+            <a href="hakkimda.html" class="ok-link">CV'mi incele <i class="fa-solid fa-arrow-right"></i></a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===================================================================
+         4. HAKKIMDA ÖNİZLEMESİ
+         Kısa bir özet ve hakkimda.html sayfasına link.
+         =================================================================== -->
+    <section class="bolum hakkimda-onizleme">
+      <div class="kapsayici">
+
+        <div class="onizleme-ic">
+          <div>
+            <p class="ust-baslik">Hakkımda</p>
+            <h2>Kısaca ben</h2>
+          </div>
+
+          <div>
+            <!-- Özet: 2-3 cümle yeterli, ayrıntılar Hakkımda sayfasında -->
+            <p>
+              Öğrenmeyi ve üretmeyi seven bir üniversite öğrencisiyim. Web tasarımına
+              HTML ve CSS ile başladım; sade, düzenli ve kullanışlı sayfalar hazırlamaya
+              çalışıyorum. Boş zamanlarımda doğada vakit geçirmeyi ve fotoğrafa bakmayı seviyorum.
+            </p>
+            <a href="hakkimda.html" class="ok-link">Devamını oku <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- ---------------------------------------------------------------
+             3 FOTOĞRAFLIK MİNİ GALERİ
+             Yeri: Hakkımda özetinin hemen altı (bu <section> bloğunun içi).
+             Fotoğraflar galeri klasöründen gelir (1.jpg, 2.jpg, 3.jpg).
+             Başka fotoğraf göstermek için src içindeki numarayı değiştir.
+             --------------------------------------------------------------- -->
+        <div class="mini-galeri">
+          <a href="galeri.html"><img src="galeri/1.jpg" alt="Şavşat Karagöl'de yansıma" loading="lazy"></a>
+          <a href="galeri.html"><img src="galeri/2.jpg" alt="Hüser Yaylası'nda bulutların üstünde gün batımı" loading="lazy"></a>
+          <a href="galeri.html"><img src="galeri/3.jpg" alt="Zilkale ve Kaçkar zirveleri" loading="lazy"></a>
+        </div>
+        <p class="mini-galeri-alt">
+          <a href="galeri.html" class="ok-link">Tüm galeriyi gör <i class="fa-solid fa-arrow-right"></i></a>
+        </p>
+        <!-- MİNİ GALERİ BİTTİ -->
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- =====================================================================
+       5. FOOTER (ALT BİLGİ)
+       Bütün sayfalarda aynıdır.
+       ===================================================================== -->
+  <footer class="alt-bilgi">
+    <div class="kapsayici alt-bilgi-ic">
+
+      <div>
+        <div class="alt-marka">
+          <img src="foto/logo.png" alt="" width="52" height="52">
+          <strong>Özlem Şahin</strong>
+        </div>
+        <p>Kişisel tanıtım ve portföy sitem. HTML ve CSS öğrenirken hazırladım.</p>
+      </div>
+
+      <div>
+        <h4>Sayfalar</h4>
+        <ul class="alt-menu">
+          <li><a href="anasayfa.html">Ana Sayfa</a></li>
+          <li><a href="hakkimda.html">Hakkımda</a></li>
+          <li><a href="calismalarim.html">Çalışmalarım</a></li>
+          <li><a href="galeri.html">Fotoğraf Galerisi</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </div>
+
+      <div class="alt-iletisim">
+        <h4>İletişim</h4>
+        <a href="mailto:sahinozlem@ogr.hbv.edu.tr"><i class="fa-regular fa-envelope"></i> sahinozlem@ogr.hbv.edu.tr</a>
+        <div class="sosyal-ikonlar">
+          <a class="sosyal-ikon" href="https://x.com/ozlemsahinermis" target="_blank" rel="noopener" aria-label="X (Twitter) hesabım">
+            <i class="fa-brands fa-x-twitter"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+    <p class="telif">© 2026 Özlem Şahin · HTML ve CSS ile hazırlandı.</p>
+  </footer>
+
+</body>
+</html>

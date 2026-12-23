@@ -1,0 +1,1415 @@
+/* ==========================================================================
+   stillerim.css — Özlem Şahin kişisel tanıtım ve portföy sitesi
+   --------------------------------------------------------------------------
+   Bütün sayfalar (anasayfa, hakkimda, calismalarim, galeri, iletisim)
+   bu tek stil dosyasını kullanır.
+
+   İÇİNDEKİLER
+     0. Renkler ve yazı tipleri (değişkenler)
+     1. Genel ayarlar
+     2. Ortak parçalar (kapsayıcı, butonlar, bölüm başlıkları)
+     3. Üst menü ve logo
+     4. Hero (ana sayfa)
+     5. Mini hero (alt sayfalar)
+     6. Öne çıkanlar (kartlar)
+     7. Hakkımda önizleme ve 3 fotoğraflık mini galeri
+     8. Hakkımda sayfası (CV)
+     9. Fotoğraf galerisi ve lightbox
+    10. İletişim sayfası
+    11. Çalışmalarım sayfası
+    12. Footer (alt bilgi)
+    13. Mobil uyum
+    14. Yazdırma (CV'yi PDF almak için)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   0. RENKLER VE YAZI TİPLERİ
+   Sitenin bütün renkleri burada. Bir rengi değiştirirsen her sayfada değişir.
+   ========================================================================== */
+:root {
+  /* Haki tonları */
+  --haki-koyu: #3E3D24;   /* başlıklar, koyu alanlar, footer */
+  --haki: #7A7449;        /* ara ton */
+  --haki-acik: #E8E3CF;   /* ince çizgiler, açık zeminler */
+  --kum: #F2EEE1;         /* "hakkımda" bandının zemini */
+  --krem: #FBF8F1;        /* sayfa zemini */
+  --beyaz: #FFFFFF;
+
+  /* Altın sarısı */
+  --altin: #C9A43A;
+  --altin-koyu: #8C6D12;  /* açık zeminde okunacak altın yazılar için */
+
+  /* Pantone 2027 Yılın Rengi: Aqua Splash (PANTONE 14-4812) */
+  --aqua: #85CED1;
+  --aqua-acik: #E3F4F4;
+  --aqua-koyu: #2B7A7E;   /* açık zeminde okunacak aqua yazılar için */
+
+  /* Yazı renkleri */
+  --metin: #2A291C;
+  --metin-soluk: #5F5D4B;
+
+  /* Yazı tipleri (Google Fonts'tan geliyor, her sayfanın <head> kısmında bağlı) */
+  --font-baslik: "Fraunces", Georgia, serif;
+  --font-govde: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  /* Ölçüler */
+  --kose: 18px;                                   /* kartların köşe yuvarlaklığı */
+  --golge: 0 12px 32px rgba(62, 61, 36, 0.10);    /* kart gölgesi */
+  --genislik: 1160px;                             /* içeriğin en fazla genişliği */
+}
+
+
+/* ==========================================================================
+   1. GENEL AYARLAR
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-govde);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--metin);
+  background: var(--krem);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-baslik);
+  color: var(--haki-koyu);
+  line-height: 1.15;
+  font-weight: 600;
+}
+
+/* Klavye ile gezinirken odaklanan öğe belli olsun */
+:focus-visible {
+  outline: 3px solid var(--aqua-koyu);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+
+/* ==========================================================================
+   2. ORTAK PARÇALAR
+   ========================================================================== */
+
+/* İçeriği ortalayan kutu. Her bölümün içinde kullanılır. */
+.kapsayici {
+  width: 100%;
+  max-width: var(--genislik);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Sayfa bölümleri arasındaki boşluk */
+.bolum {
+  padding: 88px 0;
+}
+
+/* Bölüm başlığı: küçük üst yazı + büyük başlık + açıklama */
+.bolum-baslik {
+  max-width: 640px;
+  margin-bottom: 44px;
+}
+
+.bolum-baslik h2 {
+  font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+  margin: 8px 0 12px;
+}
+
+.bolum-baslik p {
+  color: var(--metin-soluk);
+}
+
+/* Başlıkların üstündeki küçük altın yazı ("Merhaba, ben" gibi) */
+.ust-baslik {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--altin-koyu);
+}
+
+.ust-baslik::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: var(--altin);
+}
+
+/* Butonlar */
+.buton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  font-family: var(--font-govde);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 2px solid var(--haki-koyu);
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, transform 0.25s, border-color 0.25s;
+}
+
+.buton:hover {
+  transform: translateY(-2px);
+}
+
+/* Dolu buton (asıl buton) */
+.buton-dolu {
+  background: var(--haki-koyu);
+  color: var(--krem);
+}
+
+.buton-dolu:hover {
+  background: var(--altin);
+  border-color: var(--altin);
+  color: var(--haki-koyu);
+}
+
+/* Çizgili buton (ikinci buton) */
+.buton-cizgili {
+  background: transparent;
+  color: var(--haki-koyu);
+}
+
+.buton-cizgili:hover {
+  background: var(--aqua);
+  border-color: var(--aqua);
+}
+
+/* "Devamını oku →" gibi yazı linkleri */
+.ok-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--haki-koyu);
+  border-bottom: 2px solid var(--altin);
+  padding-bottom: 2px;
+}
+
+.ok-link i {
+  transition: transform 0.25s;
+}
+
+.ok-link:hover i {
+  transform: translateX(4px);
+}
+
+/* DOLDURULACAK ALAN İŞARETİ
+   CV'de kendi bilgini yazman gereken yerler bu sınıfla işaretli (kesikli aqua çizgi).
+   Bilgiyi yazdıktan sonra <span class="doldur"> etiketini silebilirsin. */
+.doldur {
+  background: rgba(133, 206, 209, 0.18);
+  border-bottom: 2px dashed var(--aqua-koyu);
+  border-radius: 4px;
+  padding: 0 4px;
+}
+
+
+/* ==========================================================================
+   3. ÜST MENÜ VE LOGO
+   ========================================================================== */
+.ust-menu {
+  position: sticky;              /* sayfa kayarken menü üstte kalır */
+  top: 0;
+  z-index: 100;
+  background: rgba(251, 248, 241, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--haki-acik);
+}
+
+.ust-menu-ic {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 76px;
+}
+
+/* LOGO ALANI: foto/logo.png + isim */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.logo img {
+  width: 48px;
+  height: 48px;
+}
+
+.logo-yazi {
+  font-family: var(--font-baslik);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--haki-koyu);
+}
+
+/* Menü linkleri */
+.menu ul {
+  display: flex;
+  gap: 6px;
+}
+
+.menu a {
+  display: block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--metin-soluk);
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+
+.menu a:hover {
+  background: var(--aqua-acik);
+  color: var(--haki-koyu);
+}
+
+/* Bulunduğun sayfanın linki ("aktif" sınıfı her sayfada elle verilir) */
+.menu a.aktif {
+  background: var(--haki-koyu);
+  color: var(--krem);
+}
+
+
+/* ==========================================================================
+   4. HERO (ANA SAYFA)
+   Masaüstünde 2 sütun: solda yazılar, sağda fotoğraf.
+   ========================================================================== */
+.hero {
+  padding: 72px 0 96px;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(133, 206, 209, 0.35), transparent 38%),
+    radial-gradient(circle at 6% 92%, rgba(201, 164, 58, 0.16), transparent 40%),
+    var(--krem);
+  overflow: hidden;
+}
+
+.hero-ic {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;   /* 2 sütun */
+  gap: 56px;
+  align-items: center;
+}
+
+/* Sol sütun */
+.hero-metin h1 {
+  font-size: clamp(2.8rem, 6.5vw, 4.6rem);
+  margin: 14px 0 18px;
+  letter-spacing: -0.01em;
+}
+
+/* İsimdeki soyadı italik ve altın renkli */
+.hero-metin h1 em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--altin-koyu);
+}
+
+.hero-tanitim {
+  display: inline;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--haki-koyu);
+  background: linear-gradient(transparent 58%, var(--aqua) 58%);  /* fosforlu kalem efekti */
+}
+
+.hero-aciklama {
+  max-width: 520px;
+  margin: 22px 0 32px;
+  color: var(--metin-soluk);
+  font-size: 1.05rem;
+}
+
+.butonlar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hero-etiketler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 36px;
+}
+
+.hero-etiketler li {
+  padding: 6px 14px;
+  border: 1px solid var(--haki-acik);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: var(--metin-soluk);
+  background: var(--beyaz);
+}
+
+/* Sağ sütun: FOTOĞRAF ALANI (foto/profil.png) */
+.hero-foto {
+  position: relative;
+  isolation: isolate;
+  justify-self: center;
+  width: 100%;
+  max-width: 420px;
+}
+
+/* Kemer biçimli çerçeve */
+.foto-cerceve {
+  aspect-ratio: 4 / 5;
+  border-radius: 220px 220px 28px 28px;
+  overflow: hidden;
+  border: 6px solid var(--beyaz);
+  box-shadow: var(--golge);
+  background: var(--haki-acik);
+}
+
+.foto-cerceve img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* fotoğraf çerçeveyi doldurur, oranı bozulmaz */
+}
+
+/* Fotoğrafın arkasındaki Aqua Splash kemer */
+.hero-foto::before {
+  content: "";
+  position: absolute;
+  inset: 7% -7% -6% 9%;
+  border-radius: 220px 220px 28px 28px;
+  background: var(--aqua);
+  z-index: -1;
+}
+
+/* Sol üstteki altın noktalı süs */
+.hero-foto::after {
+  content: "";
+  position: absolute;
+  top: -22px;
+  left: -30px;
+  width: 120px;
+  height: 120px;
+  background-image: radial-gradient(var(--altin) 2px, transparent 2.5px);
+  background-size: 16px 16px;
+  z-index: -1;
+}
+
+/* Fotoğrafın üstündeki "Ankara" rozeti */
+.foto-rozet {
+  position: absolute;
+  left: -18px;
+  bottom: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: var(--beyaz);
+  border-radius: 999px;
+  box-shadow: var(--golge);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--haki-koyu);
+}
+
+.foto-rozet i {
+  color: var(--aqua-koyu);
+}
+
+
+/* ==========================================================================
+   5. MİNİ HERO (ALT SAYFALAR)
+   Ana sayfadaki hero'nun küçük ve sade hali. Hakkımda, Çalışmalarım,
+   Galeri ve İletişim sayfalarının en üstünde kullanılır.
+   ========================================================================== */
+.mini-hero {
+  padding: 56px 0 52px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 85% 10%, rgba(133, 206, 209, 0.35), transparent 40%),
+    radial-gradient(circle at 10% 100%, rgba(201, 164, 58, 0.14), transparent 40%),
+    var(--krem);
+  border-bottom: 1px solid var(--haki-acik);
+}
+
+.mini-hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  margin: 10px 0 10px;
+}
+
+.mini-hero h1 em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--altin-koyu);
+}
+
+.mini-hero p {
+  max-width: 560px;
+  margin: 0 auto;
+  color: var(--metin-soluk);
+}
+
+/* Sayfa yolu: Ana Sayfa / Hakkımda */
+.sayfa-yolu {
+  font-size: 0.85rem;
+  color: var(--metin-soluk);
+}
+
+.sayfa-yolu a {
+  color: var(--aqua-koyu);
+  font-weight: 600;
+}
+
+
+/* ==========================================================================
+   6. ÖNE ÇIKANLAR (KARTLAR)
+   ========================================================================== */
+.kartlar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.kart {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 32px;
+  background: var(--beyaz);
+  border: 1px solid var(--haki-acik);
+  border-radius: var(--kose);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.kart:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--golge);
+}
+
+.kart-ikon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  font-size: 1.3rem;
+  background: var(--aqua-acik);
+  color: var(--aqua-koyu);
+}
+
+/* İkinci ve üçüncü kartın ikon renkleri farklı olsun */
+.kart:nth-child(2) .kart-ikon {
+  background: #F6EDCF;
+  color: var(--altin-koyu);
+}
+
+.kart:nth-child(3) .kart-ikon {
+  background: var(--haki-acik);
+  color: var(--haki-koyu);
+}
+
+.kart h3 {
+  font-size: 1.35rem;
+}
+
+.kart p {
+  color: var(--metin-soluk);
+  flex-grow: 1;
+}
+
+
+/* ==========================================================================
+   7. HAKKIMDA ÖNİZLEME VE 3 FOTOĞRAFLIK MİNİ GALERİ (ana sayfa)
+   ========================================================================== */
+.hakkimda-onizleme {
+  background: var(--kum);
+}
+
+.onizleme-ic {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.onizleme-ic h2 {
+  font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+  margin-top: 8px;
+}
+
+.onizleme-ic p {
+  color: var(--metin-soluk);
+  margin-bottom: 20px;
+}
+
+/* Mini galeri: yan yana 3 küçük fotoğraf */
+.mini-galeri {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 48px;
+}
+
+.mini-galeri a {
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 4px solid var(--beyaz);
+  box-shadow: 0 6px 18px rgba(62, 61, 36, 0.10);
+}
+
+.mini-galeri img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.mini-galeri a:hover img {
+  transform: scale(1.07);
+}
+
+.mini-galeri-alt {
+  margin-top: 20px;
+  text-align: right;
+}
+
+
+/* ==========================================================================
+   8. HAKKIMDA SAYFASI (CV)
+   ========================================================================== */
+.cv {
+  padding: 56px 24px 88px;
+}
+
+/* CV'nin üst kısmı: yuvarlak foto + isim + künye */
+.cv-ust {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 32px;
+  background: var(--beyaz);
+  border-radius: 24px;
+  border-top: 6px solid var(--altin);
+  box-shadow: var(--golge);
+}
+
+/* Küçük yuvarlak fotoğraf (foto/ben.png) */
+.cv-foto {
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--aqua);
+  flex-shrink: 0;
+}
+
+.cv-isim {
+  font-size: 2rem;
+}
+
+.cv-unvan {
+  font-weight: 600;
+  color: var(--aqua-koyu);
+  margin: 2px 0 12px;
+}
+
+.cv-kunye {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-size: 0.92rem;
+  color: var(--metin-soluk);
+}
+
+.cv-kunye i {
+  color: var(--altin-koyu);
+  margin-right: 6px;
+}
+
+.cv-kunye a:hover {
+  color: var(--aqua-koyu);
+}
+
+.cv-yazdir {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* CV gövdesi: solda dar sütun, sağda geniş sütun */
+.cv-govde {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 28px;
+  margin-top: 28px;
+  align-items: start;
+}
+
+.cv-yan,
+.cv-ana {
+  padding: 32px;
+  background: var(--beyaz);
+  border: 1px solid var(--haki-acik);
+  border-radius: 24px;
+}
+
+.cv-bolum + .cv-bolum {
+  margin-top: 36px;
+}
+
+/* CV bölüm başlıkları (Profil, Eğitim, Beceriler...) */
+.cv-bolum h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.3rem;
+  margin-bottom: 18px;
+}
+
+.cv-bolum h3::before {
+  content: "";
+  width: 22px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--altin);
+}
+
+.cv-bolum p {
+  color: var(--metin-soluk);
+}
+
+/* Zaman çizelgesi (Eğitim, Deneyim) */
+.zaman-cizelgesi {
+  border-left: 2px solid var(--haki-acik);
+  padding-left: 24px;
+}
+
+.zaman-cizelgesi li {
+  position: relative;
+}
+
+.zaman-cizelgesi li + li {
+  margin-top: 24px;
+}
+
+/* Çizgi üzerindeki yuvarlak nokta */
+.zaman-cizelgesi li::before {
+  content: "";
+  position: absolute;
+  left: -32px;
+  top: 6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--aqua);
+  border: 3px solid var(--beyaz);
+  box-shadow: 0 0 0 2px var(--aqua);
+}
+
+.tarih {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--altin-koyu);
+}
+
+.zaman-cizelgesi h4 {
+  font-size: 1.1rem;
+  margin: 4px 0 2px;
+}
+
+.zaman-cizelgesi p {
+  font-size: 0.95rem;
+}
+
+/* Beceri çubukları
+   Doluluk oranı HTML'de style="--seviye: 70%" ile verilir. */
+.beceriler li + li {
+  margin-top: 14px;
+}
+
+.beceri-adi {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.cubuk {
+  height: 8px;
+  border-radius: 8px;
+  background: var(--haki-acik);
+  overflow: hidden;
+}
+
+.cubuk span {
+  display: block;
+  height: 100%;
+  width: var(--seviye);
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--aqua), var(--aqua-koyu));
+}
+
+/* Diller listesi */
+.diller li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--haki-acik);
+  font-size: 0.95rem;
+}
+
+.diller li span:last-child {
+  color: var(--metin-soluk);
+}
+
+/* Etiketler (ilgi alanları, proje teknolojileri) */
+.etiketler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.etiketler li {
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  background: var(--aqua-acik);
+  color: var(--aqua-koyu);
+}
+
+
+/* ==========================================================================
+   9. FOTOĞRAF GALERİSİ VE LIGHTBOX
+   ========================================================================== */
+.galeri-sayfa {
+  padding: 56px 24px 88px;
+}
+
+.galeri-bilgi {
+  margin-bottom: 24px;
+  color: var(--metin-soluk);
+  font-size: 0.95rem;
+}
+
+/* Fotoğraf ızgarası: ekran genişliğine göre sütun sayısı kendiliğinden değişir */
+.galeri-izgara {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+/* Her fotoğraf bir buton: tıklanınca lightbox açılır */
+.galeri-kutu {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: var(--haki-acik);
+  animation: belir 0.6s ease both;
+}
+
+.galeri-kutu img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s;
+}
+
+.galeri-kutu:hover img {
+  transform: scale(1.06);
+}
+
+/* Fotoğrafın altındaki başlık (üzerine gelince görünür) */
+.galeri-yazi {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 18px 14px;
+  text-align: left;
+  font-family: var(--font-govde);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--beyaz);
+  background: linear-gradient(transparent, rgba(30, 30, 18, 0.75));
+  transform: translateY(100%);
+  transition: transform 0.35s;
+}
+
+.galeri-kutu:hover .galeri-yazi,
+.galeri-kutu:focus-visible .galeri-yazi {
+  transform: translateY(0);
+}
+
+/* Yeni eklenen fotoğraf yumuşakça belirsin */
+@keyframes belir {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* LIGHTBOX: tıklanan fotoğrafın büyük hali */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(25, 25, 15, 0.94);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+/* JavaScript "acik" sınıfını ekleyince görünür */
+.lightbox.acik {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lb-figur {
+  max-width: 1100px;
+  text-align: center;
+}
+
+.lb-figur img {
+  max-width: 100%;
+  max-height: 78vh;
+  margin: 0 auto;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.lb-figur figcaption {
+  margin-top: 16px;
+  color: var(--haki-acik);
+  font-size: 0.95rem;
+}
+
+.lb-sayac {
+  color: var(--altin);
+  font-weight: 700;
+  margin-right: 10px;
+}
+
+/* Lightbox butonları (kapat, önceki, sonraki) */
+.lb-buton {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  color: var(--beyaz);
+  background: rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.lb-buton:hover {
+  background: var(--altin);
+  color: var(--haki-koyu);
+}
+
+.lb-kapat {
+  top: 20px;
+  right: 20px;
+}
+
+.lb-onceki {
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lb-sonraki {
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Lightbox açıkken arkadaki sayfa kaymasın */
+body.kaydirma-yok {
+  overflow: hidden;
+}
+
+
+/* ==========================================================================
+   10. İLETİŞİM SAYFASI
+   ========================================================================== */
+.iletisim-sayfa {
+  padding: 56px 24px 88px;
+}
+
+/* Google haritası */
+.harita-kart {
+  border-radius: 24px;
+  overflow: hidden;
+  border: 6px solid var(--beyaz);
+  box-shadow: var(--golge);
+  background: var(--haki-acik);
+}
+
+.harita-kart iframe {
+  display: block;
+  width: 100%;
+  height: 420px;
+  border: 0;
+}
+
+/* Haritanın altındaki bilgi kartları */
+.iletisim-kartlar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 28px;
+}
+
+.iletisim-kart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 32px 24px;
+  text-align: center;
+  background: var(--beyaz);
+  border: 1px solid var(--haki-acik);
+  border-radius: var(--kose);
+}
+
+.iletisim-kart h3 {
+  font-size: 1.2rem;
+}
+
+.iletisim-kart p,
+.iletisim-kart a {
+  color: var(--metin-soluk);
+  word-break: break-word;
+}
+
+.iletisim-kart a:hover {
+  color: var(--aqua-koyu);
+}
+
+/* Sosyal medya ikonları (iletişim sayfası ve footer) */
+.sosyal-ikonlar {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.sosyal-ikon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  background: var(--haki-koyu);
+  color: var(--krem);
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.sosyal-ikon:hover {
+  background: var(--altin);
+  color: var(--haki-koyu);
+  transform: translateY(-3px);
+}
+
+.iletisim-kart .sosyal-ikon {
+  color: var(--krem);
+}
+
+
+/* ==========================================================================
+   11. ÇALIŞMALARIM SAYFASI
+   ========================================================================== */
+.proje-izgara {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.proje-kart {
+  display: flex;
+  flex-direction: column;
+  background: var(--beyaz);
+  border: 1px solid var(--haki-acik);
+  border-radius: var(--kose);
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.proje-kart:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--golge);
+}
+
+/* Kartın üstündeki renkli alan (istersen buraya <img> koyabilirsin) */
+.proje-gorsel {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  font-size: 2.4rem;
+  color: var(--beyaz);
+  background: linear-gradient(135deg, var(--aqua), var(--aqua-koyu));
+}
+
+.proje-gorsel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.proje-icerik {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px 26px 28px;
+  flex-grow: 1;
+}
+
+.proje-icerik h3 {
+  font-size: 1.3rem;
+}
+
+.proje-icerik p {
+  color: var(--metin-soluk);
+  flex-grow: 1;
+}
+
+/* Henüz doldurulmamış (yakında) proje kartı */
+.proje-kart.bos {
+  border: 2px dashed var(--haki-acik);
+  background: transparent;
+}
+
+.proje-kart.bos .proje-gorsel {
+  background: var(--kum);
+  color: var(--haki);
+}
+
+
+/* ==========================================================================
+   12. FOOTER (ALT BİLGİ)
+   ========================================================================== */
+.alt-bilgi {
+  padding: 64px 0 28px;
+  background: var(--haki-koyu);
+  color: var(--haki-acik);
+}
+
+.alt-bilgi-ic {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 40px;
+}
+
+.alt-bilgi h4 {
+  font-family: var(--font-govde);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--altin);
+  margin-bottom: 16px;
+}
+
+.alt-marka {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.alt-marka img {
+  width: 52px;
+  height: 52px;
+}
+
+.alt-marka strong {
+  font-family: var(--font-baslik);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--krem);
+}
+
+.alt-bilgi p {
+  font-size: 0.92rem;
+  max-width: 320px;
+}
+
+.alt-menu li + li {
+  margin-top: 8px;
+}
+
+.alt-bilgi a:hover {
+  color: var(--altin);
+}
+
+.alt-iletisim > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  word-break: break-all;
+}
+
+.alt-bilgi .sosyal-ikonlar {
+  justify-content: flex-start;
+}
+
+.alt-bilgi .sosyal-ikon {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.alt-bilgi .sosyal-ikon:hover {
+  background: var(--altin);
+  color: var(--haki-koyu);
+}
+
+.alt-bilgi .telif {
+  max-width: var(--genislik);   /* yukarıdaki ".alt-bilgi p" genişlik sınırını kaldırır */
+  margin: 48px auto 0;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+  font-size: 0.85rem;
+  color: rgba(232, 227, 207, 0.7);
+}
+
+
+/* ==========================================================================
+   13. MOBİL UYUM
+   Ekran daraldıkça sütunlar alt alta geçer.
+   ========================================================================== */
+
+/* Tablet ve küçük dizüstü (960px ve altı) */
+@media (max-width: 960px) {
+  /* Menü logonun altına iner, sığmazsa yana kaydırılır */
+  .ust-menu-ic {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 12px;
+    padding-bottom: 10px;
+  }
+
+  .menu {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .menu ul {
+    gap: 4px;
+  }
+
+  .menu a {
+    padding: 7px 14px;
+    font-size: 0.9rem;
+  }
+
+  /* Hero tek sütun: fotoğraf üstte, yazılar altta */
+  .hero {
+    padding: 48px 0 72px;
+  }
+
+  .hero-ic {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .hero-foto {
+    order: -1;
+    max-width: 330px;
+  }
+
+  .kartlar,
+  .proje-izgara {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .onizleme-ic {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .cv-govde {
+    grid-template-columns: 1fr;
+  }
+
+  .iletisim-kartlar {
+    grid-template-columns: 1fr;
+  }
+
+  .alt-bilgi-ic {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .alt-bilgi-ic > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Telefon (640px ve altı) */
+@media (max-width: 640px) {
+  /* Menü iki satıra yayılır, böylece bütün linkler görünür.
+     Menü uzadığı için telefonda üstte sabit kalmaz. */
+  .ust-menu {
+    position: static;
+  }
+
+  .menu ul {
+    flex-wrap: wrap;
+  }
+
+  .bolum {
+    padding: 64px 0;
+  }
+
+  .kartlar,
+  .proje-izgara {
+    grid-template-columns: 1fr;
+  }
+
+  .foto-rozet {
+    left: 0;
+  }
+
+  .mini-galeri {
+    gap: 10px;
+  }
+
+  .cv-ust {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .cv-kunye {
+    justify-content: center;
+  }
+
+  .cv-yazdir {
+    margin-left: 0;
+  }
+
+  .cv-yan,
+  .cv-ana {
+    padding: 24px;
+  }
+
+  .harita-kart iframe {
+    height: 320px;
+  }
+
+  /* Lightbox okları alta insin */
+  .lb-onceki,
+  .lb-sonraki {
+    top: auto;
+    bottom: 24px;
+    transform: none;
+  }
+
+  .lb-onceki {
+    left: calc(50% - 64px);
+  }
+
+  .lb-sonraki {
+    right: calc(50% - 64px);
+  }
+
+  /* Dokunmatik ekranda başlıklar hep görünsün */
+  .galeri-yazi {
+    transform: translateY(0);
+  }
+
+  .alt-bilgi-ic {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Hareket azaltma ayarı açık olanlar için animasyonları kapat */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ==========================================================================
+   14. YAZDIRMA
+   Hakkımda sayfasındaki "Yazdır / PDF" butonu için: menü, footer ve
+   süsler gizlenir, yalnızca CV kâğıda basılır.
+   ========================================================================== */
+@media print {
+  .ust-menu,
+  .mini-hero,
+  .alt-bilgi,
+  .cv-yazdir {
+    display: none;
+  }
+
+  body {
+    background: var(--beyaz);
+  }
+
+  .cv {
+    padding: 0;
+  }
+
+  .cv-ust,
+  .cv-yan,
+  .cv-ana {
+    box-shadow: none;
+    border: 1px solid var(--haki-acik);
+  }
+
+  .cv-govde {
+    grid-template-columns: 260px 1fr;
+  }
+}
